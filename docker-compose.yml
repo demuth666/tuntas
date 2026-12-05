@@ -1,0 +1,65 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tuntas-app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./src:/var/www/html
+    networks:
+      - tuntas-network
+
+  webserver:
+    image: nginx:1.27-alpine
+    container_name: tuntas-webserver
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    volumes:
+      - ./src:/var/www/html
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+    networks:
+      - tuntas-network
+
+  node:
+    image: node:22-alpine
+    container_name: tuntas-node
+    user: "${UID:-1000}:${GID:-1000}"
+    restart: unless-stopped
+    working_dir: /var/www/html
+    ports:
+      - "${VITE_PORT:-5174}:5173"
+    environment:
+      VITE_PORT: ${VITE_PORT:-5174}
+    volumes:
+      - ./src:/var/www/html
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5173"
+    networks:
+      - tuntas-network
+
+  pgsql:
+    image: postgres:16-alpine
+    container_name: tuntas-pgsql
+    profiles: ["local-db"]
+    restart: unless-stopped
+    ports:
+      - "${DB_LOCAL_PORT:-5435}:5432"
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-tuntas_fisip}
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+    volumes:
+      - tuntas-pgdata:/var/lib/postgresql/data
+    networks:
+      - tuntas-network
+
+networks:
+  tuntas-network:
+    driver: bridge
+
+volumes:
+  tuntas-pgdata:

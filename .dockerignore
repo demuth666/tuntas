@@ -1,0 +1,11 @@
+.git
+src/node_modules
+src/vendor
+src/public/build
+src/public/hot
+src/public/fonts-manifest.dev.json
+src/database/database.sqlite
+src/bootstrap/cache/*.php
+src/storage
+src/.env
+src/.phpunit.result.cache

@@ -1,0 +1,134 @@
+# ==============================================================================
+# Stage 1: Base PHP-FPM + Nginx + Required Extensions (TUNTAS Production)
+# ==============================================================================
+FROM php:8.4-fpm AS php-base
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    nginx \
+    unzip \
+    zip \
+    libpq-dev \
+    libzip-dev \
+    libpng-dev \
+    libjpeg62-turbo-dev \
+    libfreetype6-dev \
+    libonig-dev \
+    libxml2-dev \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install -j$(nproc) \
+        pdo_pgsql \
+        pgsql \
+        zip \
+        gd \
+        mbstring \
+        bcmath \
+        pcntl \
+        opcache \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# Production PHP & OPcache configuration
+RUN cp /usr/local/etc/php/php.ini-production /usr/local/etc/php/php.ini \
+    && { \
+        echo 'upload_max_filesize=20M'; \
+        echo 'post_max_size=25M'; \
+        echo 'memory_limit=256M'; \
+        echo 'expose_php=Off'; \
+    } > /usr/local/etc/php/conf.d/uploads.ini \
+    && { \
+        echo 'opcache.enable=1'; \
+        echo 'opcache.enable_cli=0'; \
+        echo 'opcache.memory_consumption=128'; \
+        echo 'opcache.interned_strings_buffer=16'; \
+        echo 'opcache.max_accelerated_files=10000'; \
+        echo 'opcache.validate_timestamps=0'; \
+        echo 'opcache.save_comments=1'; \
+    } > /usr/local/etc/php/conf.d/opcache-prod.ini
+
+# ==============================================================================
+# Stage 2: Composer Production Dependencies (--no-dev)
+# ==============================================================================
+FROM php-base AS vendor
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /var/www/html
+
+COPY src/composer.json src/composer.lock ./
+
+RUN composer install \
+    --no-dev \
+    --no-interaction \
+    --prefer-dist \
+    --no-scripts \
+    --optimize-autoloader
+
+# ==============================================================================
+# Stage 3: Vite + Tailwind CSS Production Assets Build
+# ==============================================================================
+FROM node:22-alpine AS assets
+
+WORKDIR /app
+
+COPY src/package.json src/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+
+COPY src/vite.config.js ./
+COPY src/resources ./resources
+COPY src/app ./app
+COPY --from=vendor /var/www/html/vendor/laravel/framework/src/Illuminate/Pagination/resources/views ./vendor/laravel/framework/src/Illuminate/Pagination/resources/views
+
+RUN npm run build
+
+# ==============================================================================
+# Stage 4: Final Production Image (PHP-FPM + Nginx + Optimized Laravel)
+# ==============================================================================
+FROM php-base AS production
+
+WORKDIR /var/www/html
+
+# Copy application source and pre-built vendor + Vite assets
+COPY src/ ./
+COPY --from=vendor /var/www/html/vendor ./vendor
+COPY --from=assets /app/public/build ./public/build
+
+# Remove development-only files from the production image
+RUN rm -rf \
+    tests \
+    node_modules \
+    public/hot \
+    public/fonts-manifest.dev.json \
+    database/database.sqlite \
+    .phpunit.result.cache \
+    .env \
+    bootstrap/cache/*.php \
+    storage/logs/*.log \
+    storage/framework/cache/data/* \
+    storage/framework/sessions/* \
+    storage/framework/views/*
+
+# Configure Nginx for Laravel production serving
+RUN rm -f /etc/nginx/sites-enabled/default /etc/nginx/conf.d/default.conf
+COPY nginx/prod.conf /etc/nginx/conf.d/default.conf
+
+# Pre-warm package discovery and Laravel caches during image build
+RUN mkdir -p storage/app/public storage/app/private storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
+    && cp .env.example .env \
+    && APP_ENV=production APP_DEBUG=false APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= php artisan package:discover --ansi \
+    && APP_ENV=production APP_DEBUG=false APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= php artisan config:cache \
+    && APP_ENV=production APP_DEBUG=false APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= php artisan route:cache \
+    && APP_ENV=production APP_DEBUG=false APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= php artisan view:cache \
+    && rm -f .env \
+    && chown -R www-data:www-data storage bootstrap/cache \
+    && chmod -R ug+rwX storage bootstrap/cache
+
+COPY docker/prod-entrypoint.sh /usr/local/bin/prod-entrypoint.sh
+RUN chmod +x /usr/local/bin/prod-entrypoint.sh
+
+EXPOSE 80
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+    CMD curl -fsS http://127.0.0.1/up || exit 1
+
+ENTRYPOINT ["/usr/local/bin/prod-entrypoint.sh"]
