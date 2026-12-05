@@ -43,6 +43,7 @@ class LetterWorkflowService
             filled($supabase['key'] ?? null)
             && filled($supabase['secret'] ?? null)
             && filled($supabase['endpoint'] ?? null)
+            && filled($supabase['bucket'] ?? null)
         ) {
             return 'supabase';
         }
