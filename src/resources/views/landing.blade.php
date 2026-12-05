@@ -1,7 +1,20 @@
 @component('layouts.guest', ['title' => 'TUNTAS — Tindak Lanjut Urusan Naskah Terpadu Administrasi Surat'])
+    @push('head')
+        <script>
+            (function () {
+                if (window.scrollY <= 120) {
+                    document.documentElement.classList.add('hero-intro-pending');
+                    window.__tuntasIntroTimer = window.setTimeout(function () {
+                        document.documentElement.classList.remove('hero-intro-pending');
+                    }, 4000);
+                }
+            })();
+        </script>
+    @endpush
+
     <div x-data="{ mobileNav: false }" class="min-h-screen flex flex-col bg-white text-[#0B1324]">
         {{-- Floating Pill Navigation (Spark-inspired) --}}
-        <header class="fixed top-4 sm:top-5 inset-x-0 z-50 px-4 pointer-events-none">
+        <header data-hero-header class="fixed top-4 sm:top-5 inset-x-0 z-50 px-4 pointer-events-none">
             <div class="max-w-5xl mx-auto flex items-center justify-center">
                 <div class="pointer-events-auto flex items-center gap-2">
                     {{-- Main Floating Pill --}}
@@ -16,7 +29,6 @@
                         <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-6 text-sm font-medium text-[#4B5565]">
                             <a href="#alur" class="hover:text-[#0B1324] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]">Alur surat</a>
                             <a href="#status-terpisah" class="hover:text-[#0B1324] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]">Tiga status</a>
-                            <a href="#peran" class="hover:text-[#0B1324] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]">Portal peran</a>
                             <a href="#lacak" class="hover:text-[#0B1324] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]">Lacak surat</a>
                             <a href="#layanan" class="hover:text-[#0B1324] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]">Jenis surat</a>
                         </nav>
@@ -54,7 +66,6 @@
             <div x-show="mobileNav" x-cloak class="pointer-events-auto md:hidden mt-3 max-w-sm mx-auto rounded-2xl bg-white border border-[#0B1324]/10 shadow-[0_16px_40px_rgba(11,19,36,0.14)] p-4 space-y-1">
                 <a href="#alur" @click="mobileNav = false" class="block rounded-xl px-4 py-2.5 text-sm font-medium text-[#4B5565] hover:bg-[#F4F7FC] hover:text-[#0B1324]">Alur surat</a>
                 <a href="#status-terpisah" @click="mobileNav = false" class="block rounded-xl px-4 py-2.5 text-sm font-medium text-[#4B5565] hover:bg-[#F4F7FC] hover:text-[#0B1324]">Tiga status</a>
-                <a href="#peran" @click="mobileNav = false" class="block rounded-xl px-4 py-2.5 text-sm font-medium text-[#4B5565] hover:bg-[#F4F7FC] hover:text-[#0B1324]">Portal peran</a>
                 <a href="#lacak" @click="mobileNav = false" class="block rounded-xl px-4 py-2.5 text-sm font-medium text-[#4B5565] hover:bg-[#F4F7FC] hover:text-[#0B1324]">Lacak surat</a>
                 <a href="#layanan" @click="mobileNav = false" class="block rounded-xl px-4 py-2.5 text-sm font-medium text-[#4B5565] hover:bg-[#F4F7FC] hover:text-[#0B1324]">Jenis surat</a>
                 <div class="pt-3 mt-2 border-t border-[#0B1324]/8">
@@ -72,33 +83,40 @@
         </header>
 
         <main id="beranda" class="flex-1">
-            {{-- Section 1: Periwinkle Color-Block Hero + Geometric Corner Arcs + Rising App Preview --}}
-            <section class="relative overflow-hidden bg-[#D8E4FF] pt-28 sm:pt-36">
-                {{-- Crisp Flat White Geometric Corner Circles (Spark-inspired aperture, zero gradients) --}}
+            {{-- Section 1: Periwinkle Color-Block Hero + Animated Geometric Aperture + Rising App Preview --}}
+            <section data-hero-section class="relative overflow-hidden bg-[#D8E4FF] pt-32 sm:pt-40">
+                {{-- Spark-Inspired Centered Geometric Aperture (full-section overflow container so bottom curves never clip) --}}
                 <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-                    <div class="absolute -top-56 -left-56 sm:-top-48 sm:-left-48 h-[360px] w-[360px] sm:h-[520px] sm:w-[520px] rounded-full bg-white/75"></div>
-                    <div class="absolute -top-56 -right-56 sm:-top-48 sm:-right-48 h-[360px] w-[360px] sm:h-[520px] sm:w-[520px] rounded-full bg-white/75"></div>
-                    <div class="hidden lg:block absolute bottom-32 -left-56 h-[460px] w-[460px] rounded-full bg-white/60"></div>
-                    <div class="hidden lg:block absolute bottom-32 -right-56 h-[460px] w-[460px] rounded-full bg-white/60"></div>
+                    <div class="absolute left-1/2 top-[50svh] -translate-x-1/2 -translate-y-1/2 w-[2620px] h-[2620px] flex items-center justify-center">
+                        <svg data-hero-aperture
+                             class="w-full h-full text-[#B3CAFF]"
+                             viewBox="0 0 180 180"
+                             fill="none"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <g transform="rotate(45 90 90)">
+                                <rect data-hero-aperture-bar x="14" y="84" width="42" height="12" rx="4" fill="currentColor" />
+                                <rect data-hero-aperture-bar x="124" y="84" width="42" height="12" rx="4" fill="currentColor" />
+                                <rect data-hero-aperture-bar x="84" y="14" width="12" height="42" rx="4" fill="currentColor" />
+                                <rect data-hero-aperture-bar x="84" y="124" width="12" height="42" rx="4" fill="currentColor" />
+                            </g>
+                            <path fill="currentColor"
+                                  d="M85 0H95C96.6569 0 98 1.34315 98 3V42C98 70 110 82 138 82H177C178.657 82 180 83.3431 180 85V95C180 96.6569 178.657 98 177 98H138C110 98 98 110 98 138V177C98 178.657 96.6569 180 95 180H85C83.3431 180 82 178.657 82 177V138C82 110 70 98 42 98H3C1.34315 98 0 96.6569 0 95V85C0 83.3431 1.34315 82 3 82H42C70 82 82 70 82 42V3C82 1.34315 83.3431 0 85 0Z" />
+                        </svg>
+                    </div>
                 </div>
 
                 {{-- Centered Editorial Hero Copy --}}
                 <div class="relative z-10 max-w-4xl mx-auto px-6 sm:px-8 text-center">
-                    {{-- Compact Brand Logo --}}
-                    <img src="{{ asset('images/logo.png') }}"
-                         alt="Logo TUNTAS"
-                         class="mx-auto mb-6 h-16 w-auto">
-
-                    <h1 class="text-5xl sm:text-6xl lg:text-[76px] font-medium tracking-[-0.04em] leading-[0.98] text-[#0B1324] text-balance">
+                    <h1 data-hero-item class="text-5xl sm:text-6xl lg:text-[72px] font-medium tracking-[-0.03em] leading-[1.04] text-[#0B1324] text-balance">
                         Kelola surat FISIP dalam satu alur
                     </h1>
 
-                    <p class="mt-6 text-base sm:text-xl font-normal text-[#1E2B45] leading-relaxed max-w-xl mx-auto text-pretty">
+                    <p data-hero-item class="mt-6 text-base sm:text-xl font-normal text-[#1E2B45] leading-relaxed max-w-xl mx-auto text-pretty">
                         Pengajuan daring mahasiswa, verifikasi fakultas, pengiriman ke instansi tujuan, hingga konfirmasi penerimaan dan respons.
                     </p>
 
                     {{-- Paired Pill + Circle Arrow CTA (Signature Detail) --}}
-                    <div class="mt-8 flex items-center justify-center gap-2">
+                    <div data-hero-item class="mt-8 flex items-center justify-center gap-2">
                         @auth
                             <a href="{{ route(auth()->user()->dashboardRoute()) }}"
                                class="inline-flex h-12 items-center justify-center rounded-full bg-white px-7 text-sm font-medium text-[#0B1324] shadow-[0_2px_10px_rgba(11,19,36,0.06)] hover:bg-[#F4F7FC] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1324] focus-visible:ring-offset-2 focus-visible:ring-offset-[#D8E4FF] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]">
@@ -120,10 +138,6 @@
                             </svg>
                         </a>
                     </div>
-
-                    <p class="mt-4 text-xs font-medium text-[#2F3E5C] tabular-nums">
-                        6 tahap terstruktur &middot; 3 status terpisah &middot; Arsip PDF &amp; log audit
-                    </p>
                 </div>
 
                 {{-- Rising Framed Product Workspace (bridges #D8E4FF hero into #FFFFFF canvas) --}}
@@ -131,17 +145,105 @@
                     {{-- Solid white lower shelf behind the bottom half of the product window --}}
                     <div class="absolute inset-x-0 bottom-0 h-1/2 bg-white" aria-hidden="true"></div>
 
-                    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                    @php
+                        $heroDossiers = [
+                            [
+                                'id' => 'FISIP-2026-0418',
+                                'shortStatus' => 'Disetujui',
+                                'tone' => 'positive',
+                                'number' => '421/FISIP/PNL/XII/2026',
+                                'code' => 'PNL',
+                                'title' => 'Surat Izin Penelitian',
+                                'agency' => 'Dinas Pendidikan Kota',
+                                'student' => 'Raka Pratama · 22011001',
+                                'attachment' => 'Surat_Pengesahan_421.pdf',
+                                'internalLabel' => 'Sudah dikirim',
+                                'internalTime' => '03 Des 2026, 14:20 WIB',
+                                'receiptLabel' => 'Sudah diterima',
+                                'receiptTime' => '04 Des 2026, 09:05 WIB',
+                                'responseLabel' => 'Disetujui',
+                                'responseTime' => '04 Des 2026, 10:12 WIB',
+                                'auditStatus' => 'sent',
+                                'auditReceipt' => 'received',
+                                'auditResponse' => 'approved',
+                            ],
+                            [
+                                'id' => 'FISIP-2026-0415',
+                                'shortStatus' => 'Sudah dikirim',
+                                'tone' => 'neutral',
+                                'number' => '418/FISIP/PKL/XII/2026',
+                                'code' => 'PKL',
+                                'title' => 'Surat Pengantar PKL',
+                                'agency' => 'Bappeda Provinsi',
+                                'student' => 'Nadia Putri · 22011044',
+                                'attachment' => 'Pengantar_PKL_418.pdf',
+                                'internalLabel' => 'Sudah dikirim',
+                                'internalTime' => '04 Des 2026, 11:15 WIB',
+                                'receiptLabel' => 'Menunggu konfirmasi',
+                                'receiptTime' => 'Belum dikonfirmasi instansi',
+                                'responseLabel' => 'Menunggu respons',
+                                'responseTime' => 'Menunggu penerimaan',
+                                'auditStatus' => 'sent',
+                                'auditReceipt' => 'pending',
+                                'auditResponse' => 'pending',
+                            ],
+                            [
+                                'id' => 'FISIP-2026-0392',
+                                'shortStatus' => 'Perlu revisi',
+                                'tone' => 'warning',
+                                'number' => 'Menunggu nomor surat',
+                                'code' => 'OBS',
+                                'title' => 'Surat Izin Observasi',
+                                'agency' => 'Kecamatan Sukolilo',
+                                'student' => 'Dimas Wijaya · 23011019',
+                                'attachment' => 'Daftar_Kelompok_Obs.pdf',
+                                'internalLabel' => 'Perlu perbaikan data',
+                                'internalTime' => '02 Des 2026, 16:40 WIB',
+                                'receiptLabel' => 'Menunggu pengiriman',
+                                'receiptTime' => 'Menunggu revisi mahasiswa',
+                                'responseLabel' => 'Menunggu pengiriman',
+                                'responseTime' => 'Menunggu verifikasi ulang',
+                                'auditStatus' => 'revision_needed',
+                                'auditReceipt' => 'pending',
+                                'auditResponse' => 'pending',
+                            ],
+                        ];
+                    @endphp
+
+                    <div data-hero-preview
+                         x-data="{
+                             dossiers: @js($heroDossiers),
+                             activeIndex: 0,
+                             paused: false,
+                             timer: null,
+                             init() {
+                                 this.timer = window.setInterval(() => {
+                                     if (!this.paused) {
+                                         this.activeIndex = (this.activeIndex + 1) % this.dossiers.length;
+                                     }
+                                 }, 3200);
+                             },
+                             select(index) {
+                                 this.activeIndex = index;
+                                 this.paused = true;
+                             },
+                             get current() {
+                                 return this.dossiers[this.activeIndex];
+                             }
+                         }"
+                         @mouseenter="paused = true"
+                         @mouseleave="paused = false"
+                         class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div class="relative rounded-2xl bg-white border border-[#0B1324]/10 shadow-[0_24px_64px_rgba(11,19,36,0.12)] overflow-visible">
                             {{-- Window Top Chrome --}}
-                            <div class="px-5 sm:px-6 py-3.5 bg-[#F8FAFD] border-b border-[#0B1324]/8 rounded-t-2xl flex items-center justify-between gap-4">
+                            <div class="px-5 sm:px-6 py-3 bg-[#F8FAFD] border-b border-[#0B1324]/8 rounded-t-2xl flex items-center justify-between gap-4">
                                 <div class="flex items-center gap-3 min-w-0">
                                     <img src="{{ asset('images/logo.png') }}"
                                          alt="Logo TUNTAS"
                                          class="h-6 w-auto shrink-0">
                                     <span class="text-xs font-medium text-[#0B1324] truncate">Portal TUNTAS &middot; Fakultas Ilmu Sosial dan Ilmu Politik</span>
                                 </div>
-                                <span class="font-mono text-xs text-[#6B7487] tabular-nums shrink-0">Contoh berkas aktif</span>
+                                <span class="font-mono text-xs text-[#6B7487] tabular-nums shrink-0" x-text="current.id">FISIP-2026-0418</span>
                             </div>
 
                             {{-- Inside Product Preview --}}
@@ -150,46 +252,51 @@
                                 <div class="lg:col-span-4 bg-[#F8FAFD] border-b lg:border-b-0 lg:border-r border-[#0B1324]/8 p-4 sm:p-5 space-y-2">
                                     <p class="px-2 pb-1 text-xs font-medium text-[#6B7487]">Daftar naskah keluar</p>
 
-                                    <div class="rounded-xl bg-white border border-[#0B1324]/12 p-3.5 shadow-[0_1px_2px_rgba(11,19,36,0.04)]">
-                                        <div class="flex items-center justify-between gap-2">
-                                            <span class="font-mono text-xs font-medium text-[#0B1324] tabular-nums">FISIP-2026-0418</span>
-                                            <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[#065F46]">
-                                                <span class="h-1.5 w-1.5 rounded-full bg-[#16A34A]" aria-hidden="true"></span>
-                                                Disetujui
-                                            </span>
-                                        </div>
-                                        <p class="mt-1 text-sm font-medium text-[#0B1324]">Surat Izin Penelitian</p>
-                                        <p class="mt-0.5 text-xs text-[#6B7487]">Dinas Pendidikan Kota</p>
-                                    </div>
-
-                                    <div class="rounded-xl px-3.5 py-3 text-left">
-                                        <div class="flex items-center justify-between gap-2">
-                                            <span class="font-mono text-xs text-[#6B7487] tabular-nums">FISIP-2026-0415</span>
-                                            <span class="text-xs text-[#4B5565]">Sudah dikirim</span>
-                                        </div>
-                                        <p class="mt-1 text-sm font-medium text-[#4B5565]">Surat Pengantar PKL</p>
-                                        <p class="mt-0.5 text-xs text-[#6B7487]">Bappeda Provinsi</p>
-                                    </div>
-
-                                    <div class="hidden sm:block rounded-xl px-3.5 py-3 text-left">
-                                        <div class="flex items-center justify-between gap-2">
-                                            <span class="font-mono text-xs text-[#6B7487] tabular-nums">FISIP-2026-0392</span>
-                                            <span class="text-xs text-[#92400E]">Perlu revisi</span>
-                                        </div>
-                                        <p class="mt-1 text-sm font-medium text-[#4B5565]">Surat Izin Observasi</p>
-                                        <p class="mt-0.5 text-xs text-[#6B7487]">Kecamatan Sukolilo</p>
-                                    </div>
+                                    <template x-for="(item, idx) in dossiers" :key="item.id">
+                                        <button type="button"
+                                                @click="select(idx)"
+                                                :class="activeIndex === idx
+                                                    ? 'bg-white border-[#0B1324]/12 shadow-[0_1px_2px_rgba(11,19,36,0.04)]'
+                                                    : 'border-transparent hover:bg-white/70'"
+                                                class="w-full rounded-xl border px-4 py-3 text-left transition-[background-color,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <span class="font-mono text-xs tabular-nums"
+                                                      :class="activeIndex === idx ? 'font-medium text-[#0B1324]' : 'text-[#6B7487]'"
+                                                      x-text="item.id"></span>
+                                                <span class="inline-flex items-center gap-1.5 text-xs font-medium"
+                                                      :class="{
+                                                          'text-[#065F46]': item.tone === 'positive',
+                                                          'text-[#92400E]': item.tone === 'warning',
+                                                          'text-[#4B5565]': item.tone === 'neutral',
+                                                      }">
+                                                    <span class="h-1.5 w-1.5 rounded-full"
+                                                          :class="{
+                                                              'bg-[#16A34A]': item.tone === 'positive',
+                                                              'bg-[#D97706]': item.tone === 'warning',
+                                                              'bg-[#3B6AF5]': item.tone === 'neutral',
+                                                          }"
+                                                          aria-hidden="true"></span>
+                                                    <span x-text="item.shortStatus"></span>
+                                                </span>
+                                            </div>
+                                            <p class="mt-1 text-sm font-medium"
+                                               :class="activeIndex === idx ? 'text-[#0B1324]' : 'text-[#4B5565]'"
+                                               x-text="item.title"></p>
+                                            <p class="mt-0.5 text-xs text-[#6B7487]" x-text="item.agency"></p>
+                                        </button>
+                                    </template>
                                 </div>
 
                                 {{-- Active Dossier Canvas --}}
                                 <div class="lg:col-span-8 bg-white p-6 sm:p-8 lg:pr-56 space-y-6">
                                     <div class="flex flex-wrap items-start justify-between gap-4">
                                         <div>
-                                            <p class="font-mono text-xs text-[#6B7487] tabular-nums">421/FISIP/PNL/XII/2026</p>
-                                            <h2 class="mt-1 text-xl font-medium tracking-[-0.02em] text-[#0B1324]">Surat Izin Penelitian</h2>
-                                            <p class="mt-1 text-sm text-[#4B5565]">Tujuan: Dinas Pendidikan Kota</p>
+                                            <p class="font-mono text-xs text-[#6B7487] tabular-nums" x-text="current.number">421/FISIP/PNL/XII/2026</p>
+                                            <h2 class="mt-1 text-xl font-medium tracking-[-0.02em] text-[#0B1324]" x-text="current.title">Surat Izin Penelitian</h2>
+                                            <p class="mt-1 text-sm text-[#4B5565]">Tujuan: <span x-text="current.agency">Dinas Pendidikan Kota</span></p>
                                         </div>
-                                        <span class="rounded-lg bg-[#F4F7FC] border border-[#0B1324]/10 px-3 py-1.5 font-mono text-xs font-medium text-[#0B1324] tabular-nums">
+                                        <span class="rounded-lg bg-[#F4F7FC] border border-[#0B1324]/10 px-3 py-1.5 font-mono text-xs font-medium text-[#0B1324] tabular-nums"
+                                              x-text="current.code">
                                             PNL
                                         </span>
                                     </div>
@@ -197,11 +304,11 @@
                                     <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl bg-[#F8FAFD] border border-[#0B1324]/8 p-4 text-xs">
                                         <div>
                                             <dt class="text-[#6B7487]">Pemohon</dt>
-                                            <dd class="mt-1 font-medium text-[#0B1324] tabular-nums">Raka Pratama &middot; 22011001</dd>
+                                            <dd class="mt-1 font-medium text-[#0B1324] tabular-nums" x-text="current.student">Raka Pratama &middot; 22011001</dd>
                                         </div>
                                         <div>
                                             <dt class="text-[#6B7487]">Lampiran resmi</dt>
-                                            <dd class="mt-1 font-mono text-[#0B1324] truncate">Surat_Pengesahan_421.pdf</dd>
+                                            <dd class="mt-1 font-mono text-[#0B1324] truncate" x-text="current.attachment">Surat_Pengesahan_421.pdf</dd>
                                         </div>
                                     </dl>
 
@@ -209,22 +316,24 @@
                                         <div class="py-3 flex items-center justify-between gap-4">
                                             <span class="text-[#4B5565]">01 &middot; Alur internal</span>
                                             <div class="text-right">
-                                                <span class="font-medium text-[#0B1324]">Sudah dikirim</span>
-                                                <span class="block font-mono text-[#6B7487] tabular-nums mt-0.5">03 Des 2026, 14:20 WIB</span>
+                                                <span class="font-medium text-[#0B1324]" x-text="current.internalLabel">Sudah dikirim</span>
+                                                <span class="block font-mono text-[#6B7487] tabular-nums mt-0.5" x-text="current.internalTime">03 Des 2026, 14:20 WIB</span>
                                             </div>
                                         </div>
                                         <div class="py-3 flex items-center justify-between gap-4">
                                             <span class="text-[#4B5565]">02 &middot; Penerimaan instansi</span>
                                             <div class="text-right">
-                                                <span class="font-medium text-[#0B1324]">Sudah diterima</span>
-                                                <span class="block font-mono text-[#6B7487] tabular-nums mt-0.5">04 Des 2026, 09:05 WIB</span>
+                                                <span class="font-medium text-[#0B1324]" x-text="current.receiptLabel">Sudah diterima</span>
+                                                <span class="block font-mono text-[#6B7487] tabular-nums mt-0.5" x-text="current.receiptTime">04 Des 2026, 09:05 WIB</span>
                                             </div>
                                         </div>
                                         <div class="pt-3 flex items-center justify-between gap-4">
                                             <span class="text-[#4B5565]">03 &middot; Respons instansi</span>
                                             <div class="text-right">
-                                                <span class="font-medium text-[#065F46]">Disetujui</span>
-                                                <span class="block font-mono text-[#6B7487] tabular-nums mt-0.5">04 Des 2026, 10:12 WIB</span>
+                                                <span class="font-medium"
+                                                      :class="current.tone === 'positive' ? 'text-[#065F46]' : (current.tone === 'warning' ? 'text-[#92400E]' : 'text-[#0B1324]')"
+                                                      x-text="current.responseLabel">Disetujui</span>
+                                                <span class="block font-mono text-[#6B7487] tabular-nums mt-0.5" x-text="current.responseTime">04 Des 2026, 10:12 WIB</span>
                                             </div>
                                         </div>
                                     </div>
@@ -238,20 +347,23 @@
                                     <span class="h-2 w-2 rounded-full bg-[#3B6AF5]" aria-hidden="true"></span>
                                 </div>
                                 <div class="space-y-2 text-xs">
-                                    <div class="rounded-lg bg-[#F8FAFD] px-3 py-2 flex items-center justify-between">
+                                    <div class="rounded-lg bg-[#F8FAFD] px-3 py-2 flex items-center justify-between transition-colors duration-200">
                                         <span class="text-[#4B5565]">status</span>
-                                        <span class="font-mono text-[#0B1324]">sent</span>
+                                        <span class="font-mono text-[#0B1324]" x-text="current.auditStatus">sent</span>
                                     </div>
-                                    <div class="rounded-lg bg-[#F8FAFD] px-3 py-2 flex items-center justify-between">
+                                    <div class="rounded-lg bg-[#F8FAFD] px-3 py-2 flex items-center justify-between transition-colors duration-200">
                                         <span class="text-[#4B5565]">receipt_status</span>
-                                        <span class="font-mono text-[#0B1324]">received</span>
+                                        <span class="font-mono text-[#0B1324]" x-text="current.auditReceipt">received</span>
                                     </div>
-                                    <div class="rounded-lg bg-[#ECFDF5] px-3 py-2 flex items-center justify-between">
-                                        <span class="text-[#065F46]">response_status</span>
-                                        <span class="font-mono font-medium text-[#065F46]">approved</span>
+                                    <div class="rounded-lg px-3 py-2 flex items-center justify-between transition-colors duration-200"
+                                         :class="current.auditResponse === 'approved' ? 'bg-[#ECFDF5]' : 'bg-[#F8FAFD]'">
+                                        <span :class="current.auditResponse === 'approved' ? 'text-[#065F46]' : 'text-[#4B5565]'">response_status</span>
+                                        <span class="font-mono font-medium"
+                                              :class="current.auditResponse === 'approved' ? 'text-[#065F46]' : 'text-[#0B1324]'"
+                                              x-text="current.auditResponse">approved</span>
                                     </div>
                                 </div>
-                                <p class="text-[11px] text-[#6B7487] leading-normal">
+                                <p class="text-xs text-[#6B7487] leading-normal">
                                     Setiap perubahan status tersimpan otomatis pada log audit surat.
                                 </p>
                             </div>
@@ -345,7 +457,7 @@
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                         {{-- 6 Stage Tabs --}}
-                        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5" role="tablist" aria-label="Enam tahapan alur surat TUNTAS">
+                        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3" role="tablist" aria-label="Enam tahapan alur surat TUNTAS">
                             @foreach ($stages as $stage)
                                 <button type="button"
                                         role="tab"
@@ -374,7 +486,7 @@
                                 <div x-show="activeStep === {{ $stage['id'] }}" @if($stage['id'] !== 1) x-cloak @endif class="flex-1 flex flex-col justify-between gap-8">
                                     <div class="space-y-5">
                                         <div class="flex items-center justify-between gap-4">
-                                            <span class="inline-flex items-center rounded-full bg-white border border-[#0B1324]/10 px-3.5 py-1 text-xs font-medium text-[#0B1324]">
+                                            <span class="inline-flex items-center rounded-lg bg-white border border-[#0B1324]/10 px-3 py-1 text-xs font-medium text-[#0B1324]">
                                                 Pelaksana: {{ $stage['actor'] }}
                                             </span>
                                             <span class="font-mono text-xs text-[#4B5565] tabular-nums">
@@ -422,115 +534,49 @@
 
                     <div class="rounded-2xl border border-[#0B1324]/10 bg-white divide-y divide-[#0B1324]/10 overflow-hidden">
                         <article class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                            <div class="lg:col-span-4 space-y-1">
-                                <span class="inline-block font-mono text-xs text-[#6B7487]">01 &middot; status</span>
+                            <div class="lg:col-span-4 flex items-center gap-4">
+                                <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#F4F7FC] border border-[#0B1324]/10 font-mono text-xs font-medium text-[#4B5565] tabular-nums shrink-0">01</span>
                                 <h3 class="text-lg font-medium text-[#0B1324]">Status alur internal</h3>
                             </div>
                             <p class="lg:col-span-4 text-sm text-[#4B5565] leading-relaxed">
                                 Menunjukkan posisi pemrosesan naskah di fakultas, mulai dari pengajuan masuk, revisi mahasiswa, penerbitan, hingga arsip.
                             </p>
                             <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-2">
-                                <span class="rounded-full bg-[#F4F7FC] border border-[#0B1324]/10 px-3 py-1 text-xs font-medium text-[#0B1324]">Pengajuan masuk</span>
-                                <span class="rounded-full bg-[#FFFBEB] border border-[#FDE68A] px-3 py-1 text-xs font-medium text-[#92400E]">Perlu perbaikan data</span>
-                                <span class="rounded-full bg-[#F4F7FC] border border-[#0B1324]/10 px-3 py-1 text-xs font-medium text-[#0B1324]">Sudah dikirim</span>
+                                <span class="rounded-md bg-[#F4F7FC] border border-[#0B1324]/10 px-3 py-1 text-xs font-medium text-[#0B1324]">Pengajuan masuk</span>
+                                <span class="rounded-md bg-[#FFFBEB] border border-[#FDE68A] px-3 py-1 text-xs font-medium text-[#92400E]">Perlu perbaikan data</span>
+                                <span class="rounded-md bg-[#F4F7FC] border border-[#0B1324]/10 px-3 py-1 text-xs font-medium text-[#0B1324]">Sudah dikirim</span>
                             </div>
                         </article>
 
                         <article class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                            <div class="lg:col-span-4 space-y-1">
-                                <span class="inline-block font-mono text-xs text-[#6B7487]">02 &middot; receipt_status</span>
+                            <div class="lg:col-span-4 flex items-center gap-4">
+                                <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#F4F7FC] border border-[#0B1324]/10 font-mono text-xs font-medium text-[#4B5565] tabular-nums shrink-0">02</span>
                                 <h3 class="text-lg font-medium text-[#0B1324]">Status penerimaan instansi</h3>
                             </div>
                             <p class="lg:col-span-4 text-sm text-[#4B5565] leading-relaxed">
                                 Menunjukkan apakah surat resmi sudah dikonfirmasi diterima oleh instansi tujuan beserta cap waktu penerimaan.
                             </p>
                             <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-2">
-                                <span class="rounded-full bg-[#F4F7FC] border border-[#0B1324]/10 px-3 py-1 text-xs font-medium text-[#4B5565]">Menunggu konfirmasi</span>
-                                <span class="rounded-full bg-[#ECFDF5] border border-[#A7F3D0] px-3 py-1 text-xs font-medium text-[#065F46]">Sudah diterima</span>
-                                <span class="rounded-full bg-[#FEF2F2] border border-[#FECACA] px-3 py-1 text-xs font-medium text-[#991B1B]">Belum diterima</span>
+                                <span class="rounded-md bg-[#F4F7FC] border border-[#0B1324]/10 px-3 py-1 text-xs font-medium text-[#4B5565]">Menunggu konfirmasi</span>
+                                <span class="rounded-md bg-[#ECFDF5] border border-[#A7F3D0] px-3 py-1 text-xs font-medium text-[#065F46]">Sudah diterima</span>
+                                <span class="rounded-md bg-[#FEF2F2] border border-[#FECACA] px-3 py-1 text-xs font-medium text-[#991B1B]">Belum diterima</span>
                             </div>
                         </article>
 
                         <article class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                            <div class="lg:col-span-4 space-y-1">
-                                <span class="inline-block font-mono text-xs text-[#6B7487]">03 &middot; response_status</span>
+                            <div class="lg:col-span-4 flex items-center gap-4">
+                                <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#F4F7FC] border border-[#0B1324]/10 font-mono text-xs font-medium text-[#4B5565] tabular-nums shrink-0">03</span>
                                 <h3 class="text-lg font-medium text-[#0B1324]">Status respons instansi</h3>
                             </div>
                             <p class="lg:col-span-4 text-sm text-[#4B5565] leading-relaxed">
                                 Menampilkan keputusan atau tindak lanjut dari dinas, desa, atau lembaga mitra beserta catatan dan surat balasan.
                             </p>
                             <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-2">
-                                <span class="rounded-full bg-[#ECFDF5] border border-[#A7F3D0] px-3 py-1 text-xs font-medium text-[#065F46]">Disetujui</span>
-                                <span class="rounded-full bg-[#FFFBEB] border border-[#FDE68A] px-3 py-1 text-xs font-medium text-[#92400E]">Diproses instansi</span>
-                                <span class="rounded-full bg-[#FEF2F2] border border-[#FECACA] px-3 py-1 text-xs font-medium text-[#991B1B]">Ditolak</span>
+                                <span class="rounded-md bg-[#ECFDF5] border border-[#A7F3D0] px-3 py-1 text-xs font-medium text-[#065F46]">Disetujui</span>
+                                <span class="rounded-md bg-[#FFFBEB] border border-[#FDE68A] px-3 py-1 text-xs font-medium text-[#92400E]">Diproses instansi</span>
+                                <span class="rounded-md bg-[#FEF2F2] border border-[#FECACA] px-3 py-1 text-xs font-medium text-[#991B1B]">Ditolak</span>
                             </div>
                         </article>
-                    </div>
-                </div>
-            </section>
-
-            {{-- Section 4: Portal Peran (Spark-inspired 3-Column Open Strip with Circular Pastel Icon Badges) --}}
-            @php
-                $roles = [
-                    [
-                        'title' => 'Mahasiswa FISIP',
-                        'scope' => 'Pengajuan dan pemantauan pribadi',
-                        'desc' => 'Mengajukan surat baru, melengkapi data saat diminta revisi oleh admin, serta memantau penerimaan dan respons instansi.',
-                        'icon' => 'M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z',
-                    ],
-                    [
-                        'title' => 'Admin Fakultas',
-                        'scope' => 'Verifikasi, penerbitan, dan arsip',
-                        'desc' => 'Memeriksa permohonan masuk, mengembalikan revisi dengan catatan, menerbitkan nomor dan PDF resmi, mencatat pengiriman, serta mengarsipkan surat.',
-                        'icon' => 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
-                    ],
-                    [
-                        'title' => 'Instansi Eksternal',
-                        'scope' => 'Penerimaan dan respons tujuan',
-                        'desc' => 'Melihat surat resmi yang ditujukan khusus ke instansinya, mengonfirmasi tanda terima, serta mengirimkan keputusan dan surat balasan.',
-                        'icon' => 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4',
-                    ],
-                ];
-            @endphp
-
-            <section id="peran" class="scroll-mt-24 bg-white border-t border-[#0B1324]/8 py-20 lg:py-28">
-                <div class="max-w-6xl mx-auto px-6 sm:px-8 space-y-14">
-                    <div class="max-w-3xl space-y-4">
-                        <h2 class="text-4xl sm:text-5xl lg:text-[52px] font-medium tracking-[-0.035em] text-[#0B1324] leading-[1.04]">
-                            Portal peran dengan pembatasan akses data
-                        </h2>
-                        <p class="text-base sm:text-lg text-[#4B5565] leading-relaxed max-w-2xl">
-                            Setiap pengguna hanya mengakses surat yang menjadi wewenangnya sesuai kebijakan peran di sistem.
-                        </p>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
-                        @foreach ($roles as $role)
-                            <article class="flex flex-col justify-between gap-6">
-                                <div class="space-y-4">
-                                    <div class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#E5EDFF] text-[#0F2347]">
-                                        <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="{{ $role['icon'] }}" />
-                                        </svg>
-                                    </div>
-                                    <div>
-                                        <h3 class="text-2xl font-medium tracking-[-0.02em] text-[#0B1324]">{{ $role['title'] }}</h3>
-                                        <p class="mt-1 text-xs font-medium text-[#6B7487]">{{ $role['scope'] }}</p>
-                                    </div>
-                                    <p class="text-sm text-[#4B5565] leading-relaxed">{{ $role['desc'] }}</p>
-                                </div>
-
-                                <div>
-                                    <a href="{{ auth()->check() ? route(auth()->user()->dashboardRoute()) : route('login') }}"
-                                       class="inline-flex items-center gap-1.5 text-sm font-medium text-[#0B1324] hover:text-[#1E4287] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]">
-                                        {{ auth()->check() ? 'Buka portal' : 'Masuk ke portal' }}
-                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
-                                        </svg>
-                                    </a>
-                                </div>
-                            </article>
-                        @endforeach
                     </div>
                 </div>
             </section>
@@ -581,7 +627,7 @@
                                  };
                              }
                          }">
-                        <div class="space-y-1.5">
+                        <div class="space-y-2">
                             <div class="flex items-center justify-between gap-3">
                                 <h2 class="text-xl font-medium tracking-[-0.02em] text-[#0B1324]">Simulasi pelacakan surat</h2>
                                 <span class="text-xs font-mono text-[#6B7487] shrink-0 whitespace-nowrap">Contoh data</span>
@@ -613,13 +659,13 @@
                                 <button type="button"
                                         @click="pickSample('FISIP-2026-0418')"
                                         :class="activeKey === 'FISIP-2026-0418' ? 'bg-[#0B1324] text-white border-[#0B1324]' : 'bg-white text-[#0B1324] border-[#0B1324]/15 hover:border-[#0B1324]/35'"
-                                        class="rounded-full border px-3 py-1 font-mono tabular-nums transition-colors duration-150 cursor-pointer">
+                                        class="rounded-md border px-3 py-1 font-mono tabular-nums transition-colors duration-150 cursor-pointer">
                                     FISIP-2026-0418
                                 </button>
                                 <button type="button"
                                         @click="pickSample('FISIP-2026-0392')"
                                         :class="activeKey === 'FISIP-2026-0392' ? 'bg-[#0B1324] text-white border-[#0B1324]' : 'bg-white text-[#0B1324] border-[#0B1324]/15 hover:border-[#0B1324]/35'"
-                                        class="rounded-full border px-3 py-1 font-mono tabular-nums transition-colors duration-150 cursor-pointer">
+                                        class="rounded-md border px-3 py-1 font-mono tabular-nums transition-colors duration-150 cursor-pointer">
                                     FISIP-2026-0392
                                 </button>
                             </div>
@@ -633,7 +679,7 @@
                         <div class="rounded-xl bg-[#F8FAFD] border border-[#0B1324]/10 p-4 space-y-2">
                             <div class="flex items-center justify-between gap-3">
                                 <span class="font-mono text-xs text-[#0B1324] tabular-nums" x-text="currentRecord.id"></span>
-                                <span class="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium shrink-0 whitespace-nowrap"
+                                <span class="inline-flex items-center gap-2 rounded-md border px-3 py-1 text-xs font-medium shrink-0 whitespace-nowrap"
                                       :class="{
                                           'bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46]': currentRecord.tone === 'positive',
                                           'bg-[#FFFBEB] border-[#FDE68A] text-[#92400E]': currentRecord.tone === 'warning',
@@ -668,9 +714,9 @@
                         <div class="rounded-2xl border border-[#0B1324]/10 bg-white divide-y divide-[#0B1324]/8 overflow-hidden">
                             @forelse ($letterTypes as $type)
                                 <article class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F8FAFD] transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]">
-                                    <div class="space-y-1.5 min-w-0">
+                                    <div class="space-y-1 min-w-0">
                                         <div class="flex items-center gap-3">
-                                            <span class="rounded-md bg-[#E5EDFF] px-2.5 py-0.5 font-mono text-xs font-medium text-[#0F2347] tabular-nums shrink-0">
+                                            <span class="rounded-md bg-[#E5EDFF] px-2.5 py-1 font-mono text-xs font-medium text-[#0F2347] tabular-nums shrink-0">
                                                 {{ $type->code }}
                                             </span>
                                             <h3 class="text-base font-medium text-[#0B1324]">{{ $type->name }}</h3>
@@ -699,7 +745,7 @@
             {{-- Section 6: Spark-Style Periwinkle Closing CTA Band + White Circle Transition --}}
             <section class="relative overflow-hidden bg-[#D8E4FF] pt-20 lg:pt-28 pb-24 sm:pb-32">
                 <div class="relative z-10 max-w-4xl mx-auto px-6 sm:px-8 text-center space-y-6">
-                    <h2 class="text-4xl sm:text-6xl lg:text-[64px] font-medium tracking-[-0.04em] leading-[0.98] text-[#0B1324] text-balance">
+                    <h2 class="text-4xl sm:text-6xl lg:text-[64px] font-medium tracking-[-0.03em] leading-[1.04] text-[#0B1324] text-balance">
                         Kelola surat FISIP lebih terpantau
                     </h2>
                     <p class="text-base sm:text-lg text-[#1E2B45] max-w-xl mx-auto leading-relaxed">
@@ -750,7 +796,7 @@
         <footer class="bg-white py-14 sm:py-16">
             <div class="max-w-6xl mx-auto px-6 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-10">
                 <div class="md:col-span-5 space-y-3">
-                    <div class="flex items-center gap-2.5">
+                    <div class="flex items-center gap-3">
                         <img src="{{ asset('images/logo.png') }}"
                              alt="Logo TUNTAS"
                              class="h-10 w-auto shrink-0">
@@ -764,7 +810,7 @@
                 <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm">
                     <div class="space-y-3">
                         <p class="text-xs font-medium text-[#6B7487]">Layanan</p>
-                        <ul class="space-y-2.5 text-[#0B1324]">
+                        <ul class="space-y-2 text-[#0B1324]">
                             <li><a href="#alur" class="hover:text-[#1E4287] transition-colors duration-150">Alur surat</a></li>
                             <li><a href="#status-terpisah" class="hover:text-[#1E4287] transition-colors duration-150">Tiga status</a></li>
                             <li><a href="#lacak" class="hover:text-[#1E4287] transition-colors duration-150">Lacak surat</a></li>
@@ -774,17 +820,17 @@
 
                     <div class="space-y-3">
                         <p class="text-xs font-medium text-[#6B7487]">Portal</p>
-                        <ul class="space-y-2.5 text-[#0B1324]">
-                            <li><a href="#peran" class="hover:text-[#1E4287] transition-colors duration-150">Mahasiswa FISIP</a></li>
-                            <li><a href="#peran" class="hover:text-[#1E4287] transition-colors duration-150">Admin Fakultas</a></li>
-                            <li><a href="#peran" class="hover:text-[#1E4287] transition-colors duration-150">Instansi Eksternal</a></li>
+                        <ul class="space-y-2 text-[#0B1324]">
+                            <li><a href="{{ auth()->check() ? route(auth()->user()->dashboardRoute()) : route('login') }}" class="hover:text-[#1E4287] transition-colors duration-150">Mahasiswa FISIP</a></li>
+                            <li><a href="{{ auth()->check() ? route(auth()->user()->dashboardRoute()) : route('login') }}" class="hover:text-[#1E4287] transition-colors duration-150">Admin Fakultas</a></li>
+                            <li><a href="{{ auth()->check() ? route(auth()->user()->dashboardRoute()) : route('login') }}" class="hover:text-[#1E4287] transition-colors duration-150">Instansi Eksternal</a></li>
                             <li><a href="{{ auth()->check() ? route(auth()->user()->dashboardRoute()) : route('login') }}" class="hover:text-[#1E4287] transition-colors duration-150">{{ auth()->check() ? 'Dashboard saya' : 'Masuk portal' }}</a></li>
                         </ul>
                     </div>
 
                     <div class="space-y-3">
                         <p class="text-xs font-medium text-[#6B7487]">Keterangan</p>
-                        <ul class="space-y-2.5 text-[#4B5565]">
+                        <ul class="space-y-2 text-[#4B5565]">
                             <li>Arsip PDF resmi</li>
                             <li>Log audit status</li>
                             <li>Hak akses per peran</li>

@@ -29,13 +29,6 @@ class Login extends Component
         }
     }
 
-    public function fillDemo(string $identifier): void
-    {
-        $this->identifier = $identifier;
-        $this->password = 'password';
-        $this->resetValidation();
-    }
-
     public function authenticate(): void
     {
         $this->validate();

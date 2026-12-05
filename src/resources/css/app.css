@@ -4,7 +4,7 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Satoshi', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
     --color-navy-950: #081226;
     --color-navy-900: #0F2347;
@@ -19,6 +19,47 @@
     [x-cloak] {
         display: none !important;
     }
+}
+
+/* Spark-inspired hero aperture reveal & stagger (GPU-composited transform & opacity only) */
+:root {
+    --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.hero-intro-pending [data-hero-header],
+html.hero-intro-pending [data-hero-item],
+html.hero-intro-pending [data-hero-preview] {
+    opacity: 0;
+}
+
+html.hero-intro-pending [data-hero-header] {
+    transform: translate3d(0, -14px, 0);
+}
+
+html.hero-intro-pending [data-hero-item] {
+    transform: translate3d(0, 16px, 0);
+}
+
+html.hero-intro-pending [data-hero-preview] {
+    transform: translate3d(0, 20px, 0);
+}
+
+html.hero-intro-pending [data-hero-aperture] {
+    opacity: 0;
+    transform: scale(0.045) rotate(45deg);
+}
+
+[data-hero-aperture] {
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+}
+
+[data-hero-aperture-bar] {
+    transition: opacity 240ms var(--ease-out-quint);
+}
+
+[data-hero-aperture].is-expanded [data-hero-aperture-bar] {
+    opacity: 0;
 }
 
 @layer utilities {
