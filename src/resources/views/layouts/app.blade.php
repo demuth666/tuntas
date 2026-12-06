@@ -266,7 +266,7 @@
 
             <footer class="bg-white border-t border-[#0B1324]/8 py-4 px-4 sm:px-6 lg:px-8">
                 <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#6B7487]">
-                    <p>&copy; {{ date('Y') }} TUNTAS — Fakultas Ilmu Sosial dan Ilmu Politik</p>
+                    <p>&copy; {{ date('Y') }} TUNTAS</p>
                     <p>Administrasi surat mahasiswa terpadu</p>
                 </div>
             </footer>

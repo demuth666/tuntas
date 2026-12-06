@@ -11,7 +11,7 @@
     <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
             <h1 class="text-2xl sm:text-3xl font-medium tracking-tight text-[#0B1324]">
-                Surat Masuk FISIP
+                Surat Masuk
             </h1>
             <p class="mt-1 text-sm text-[#4B5565]">
                 {{ auth()->user()->name }}
@@ -31,7 +31,7 @@
 
     @if (! $agency)
         <div class="rounded-xl border border-[#D97706]/30 bg-[#FFFBEB] px-4 py-3 text-sm text-[#92400E]">
-            Akun Anda belum terhubung ke data instansi mana pun. Hubungi Admin Fakultas FISIP untuk menautkan akun ke instansi tujuan.
+            Akun Anda belum terhubung ke data instansi mana pun. Hubungi Admin Fakultas untuk menautkan akun ke instansi tujuan.
         </div>
     @endif
 
@@ -189,7 +189,7 @@
                     @if ($search !== '' || $receiptFilter !== '' || $responseFilter !== '')
                         Ubah kata kunci pencarian atau sesuaikan filter status
                     @else
-                        Belum ada surat resmi dari FISIP yang dikirim ke instansi Anda
+                        Belum ada surat resmi yang dikirim ke instansi Anda
                     @endif
                 </p>
             </div>

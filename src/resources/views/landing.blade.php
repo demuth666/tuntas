@@ -153,10 +153,10 @@
                     @php
                         $heroDossiers = [
                             [
-                                'id' => 'FISIP-2026-0418',
+                                'id' => 'TUNTAS-2026-0418',
                                 'shortStatus' => 'Disetujui',
                                 'tone' => 'positive',
-                                'number' => '421/FISIP/PNL/XII/2026',
+                                'number' => '421/TUNTAS/PNL/XII/2026',
                                 'code' => 'PNL',
                                 'title' => 'Surat Izin Penelitian',
                                 'agency' => 'Dinas Pendidikan Kota',
@@ -173,10 +173,10 @@
                                 'auditResponse' => 'approved',
                             ],
                             [
-                                'id' => 'FISIP-2026-0415',
+                                'id' => 'TUNTAS-2026-0415',
                                 'shortStatus' => 'Sudah dikirim',
                                 'tone' => 'neutral',
-                                'number' => '418/FISIP/PKL/XII/2026',
+                                'number' => '418/TUNTAS/PKL/XII/2026',
                                 'code' => 'PKL',
                                 'title' => 'Surat Pengantar PKL',
                                 'agency' => 'Bappeda Provinsi',
@@ -193,7 +193,7 @@
                                 'auditResponse' => 'pending',
                             ],
                             [
-                                'id' => 'FISIP-2026-0392',
+                                'id' => 'TUNTAS-2026-0392',
                                 'shortStatus' => 'Perlu revisi',
                                 'tone' => 'warning',
                                 'number' => 'Menunggu nomor surat',
@@ -246,9 +246,9 @@
                                     <img src="{{ asset('images/logo.png') }}"
                                          alt="Logo TUNTAS"
                                          class="h-6 w-auto shrink-0">
-                                    <span class="text-xs font-medium text-[#0B1324] truncate">Portal TUNTAS &middot; Fakultas Ilmu Sosial dan Ilmu Politik</span>
+                                    <span class="text-xs font-medium text-[#0B1324] truncate">Portal TUNTAS &middot; Administrasi Surat Terpadu</span>
                                 </div>
-                                <span class="font-mono text-xs text-[#6B7487] tabular-nums shrink-0" x-text="current.id">FISIP-2026-0418</span>
+                                <span class="font-mono text-xs text-[#6B7487] tabular-nums shrink-0" x-text="current.id">TUNTAS-2026-0418</span>
                             </div>
 
                             {{-- Inside Product Preview --}}
@@ -296,7 +296,7 @@
                                 <div class="lg:col-span-8 bg-white p-6 sm:p-8 lg:pr-56 space-y-6">
                                     <div class="flex flex-wrap items-start justify-between gap-4">
                                         <div>
-                                            <p class="font-mono text-xs text-[#6B7487] tabular-nums" x-text="current.number">421/FISIP/PNL/XII/2026</p>
+                                            <p class="font-mono text-xs text-[#6B7487] tabular-nums" x-text="current.number">421/TUNTAS/PNL/XII/2026</p>
                                             <h2 class="mt-1 text-xl font-medium tracking-[-0.02em] text-[#0B1324]" x-text="current.title">Surat Izin Penelitian</h2>
                                             <p class="mt-1 text-sm text-[#4B5565]">Tujuan: <span x-text="current.agency">Dinas Pendidikan Kota</span></p>
                                         </div>
@@ -589,15 +589,15 @@
             {{-- Section 5: Balanced Sticky Lookup Simulator + Live Letter Types Ledger --}}
             @php
                 $sampleRecords = [
-                    'FISIP-2026-0418' => [
-                        'id' => 'FISIP-2026-0418',
+                    'TUNTAS-2026-0418' => [
+                        'id' => 'TUNTAS-2026-0418',
                         'badge' => 'Disetujui instansi',
                         'tone' => 'positive',
                         'title' => 'Surat Izin Penelitian — Dinas Pendidikan Kota',
                         'note' => 'Diterima oleh Bagian Umum Dinas Pendidikan pada 04 Des 2026 pukul 10:12 WIB.',
                     ],
-                    'FISIP-2026-0392' => [
-                        'id' => 'FISIP-2026-0392',
+                    'TUNTAS-2026-0392' => [
+                        'id' => 'TUNTAS-2026-0392',
                         'badge' => 'Perlu perbaikan data',
                         'tone' => 'warning',
                         'title' => 'Surat Izin Observasi — Kecamatan Sukolilo',
@@ -611,8 +611,8 @@
                     {{-- Left: Sticky Simulated Lookup Preview --}}
                     <div class="lg:col-span-5 lg:sticky lg:top-24 rounded-2xl bg-white border border-[#0B1324]/10 p-6 sm:p-8 shadow-[0_12px_32px_rgba(11,19,36,0.05)] space-y-5"
                          x-data="{
-                             query: 'FISIP-2026-0418',
-                             activeKey: 'FISIP-2026-0418',
+                             query: 'TUNTAS-2026-0418',
+                             activeKey: 'TUNTAS-2026-0418',
                              samples: @js($sampleRecords),
                              submitLookup() {
                                  const key = (this.query || '').trim().toUpperCase();
@@ -628,7 +628,7 @@
                                      badge: 'Tidak ditemukan',
                                      tone: 'negative',
                                      title: 'Kode simulasi belum terdaftar',
-                                     note: 'Gunakan contoh kode FISIP-2026-0418 atau FISIP-2026-0392, atau masuk ke portal untuk melihat surat Anda.',
+                                     note: 'Gunakan contoh kode TUNTAS-2026-0418 atau TUNTAS-2026-0392, atau masuk ke portal untuk melihat surat Anda.',
                                  };
                              }
                          }">
@@ -654,7 +654,7 @@
                                     <input id="track-input"
                                            type="search"
                                            x-model="query"
-                                           placeholder="FISIP-2026-0418"
+                                           placeholder="TUNTAS-2026-0418"
                                            class="h-11 w-full rounded-xl border border-[#0B1324]/15 bg-[#F8FAFD] pl-10 pr-3 font-mono text-sm text-[#0B1324] tabular-nums placeholder:text-[#6B7487] focus:border-[#0B1324] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1324]/15 transition-colors duration-150">
                                 </div>
                             </div>
@@ -662,16 +662,16 @@
                             <div class="flex flex-wrap items-center gap-2 text-xs">
                                 <span class="text-[#6B7487]">Contoh kode:</span>
                                 <button type="button"
-                                        @click="pickSample('FISIP-2026-0418')"
-                                        :class="activeKey === 'FISIP-2026-0418' ? 'bg-[#0B1324] text-white border-[#0B1324]' : 'bg-white text-[#0B1324] border-[#0B1324]/15 hover:border-[#0B1324]/35'"
+                                        @click="pickSample('TUNTAS-2026-0418')"
+                                        :class="activeKey === 'TUNTAS-2026-0418' ? 'bg-[#0B1324] text-white border-[#0B1324]' : 'bg-white text-[#0B1324] border-[#0B1324]/15 hover:border-[#0B1324]/35'"
                                         class="rounded-md border px-3 py-1 font-mono tabular-nums transition-colors duration-150 cursor-pointer">
-                                    FISIP-2026-0418
+                                    TUNTAS-2026-0418
                                 </button>
                                 <button type="button"
-                                        @click="pickSample('FISIP-2026-0392')"
-                                        :class="activeKey === 'FISIP-2026-0392' ? 'bg-[#0B1324] text-white border-[#0B1324]' : 'bg-white text-[#0B1324] border-[#0B1324]/15 hover:border-[#0B1324]/35'"
+                                        @click="pickSample('TUNTAS-2026-0392')"
+                                        :class="activeKey === 'TUNTAS-2026-0392' ? 'bg-[#0B1324] text-white border-[#0B1324]' : 'bg-white text-[#0B1324] border-[#0B1324]/15 hover:border-[#0B1324]/35'"
                                         class="rounded-md border px-3 py-1 font-mono tabular-nums transition-colors duration-150 cursor-pointer">
-                                    FISIP-2026-0392
+                                    TUNTAS-2026-0392
                                 </button>
                             </div>
 
@@ -712,7 +712,7 @@
                                 Jenis layanan surat
                             </h2>
                             <p class="text-base text-[#4B5565] leading-relaxed">
-                                Daftar jenis surat mahasiswa FISIP yang aktif diajukan secara individu maupun berkelompok
+                                Daftar jenis surat mahasiswa yang aktif diajukan secara individu maupun berkelompok
                             </p>
                         </div>
 
@@ -751,7 +751,7 @@
             <section class="relative overflow-hidden bg-[#D8E4FF] pt-20 lg:pt-28 pb-24 sm:pb-32">
                 <div class="relative z-10 max-w-4xl mx-auto px-6 sm:px-8 text-center space-y-6">
                     <h2 class="text-4xl sm:text-6xl lg:text-[64px] font-medium tracking-[-0.03em] leading-[1.04] text-[#0B1324] text-balance">
-                        Kelola surat FISIP lebih terpantau
+                        Kelola surat lebih terpantau
                     </h2>
                     <p class="text-base sm:text-lg text-[#1E2B45] max-w-xl mx-auto leading-relaxed">
                         Masuk menggunakan akun Mahasiswa (Email atau NIM), Admin Fakultas, atau Instansi Eksternal.
@@ -808,7 +808,7 @@
                         <span class="text-base font-semibold tracking-tight text-[#0B1324]">TUNTAS</span>
                     </div>
                     <p class="text-sm text-[#4B5565] max-w-sm leading-relaxed">
-                        Tindak Lanjut Urusan Naskah Terpadu Administrasi Surat — Fakultas Ilmu Sosial dan Ilmu Politik.
+                        Tindak Lanjut Urusan Naskah Terpadu Administrasi Surat.
                     </p>
                 </div>
 
@@ -826,7 +826,7 @@
                     <div class="space-y-3">
                         <p class="text-xs font-medium text-[#6B7487]">Portal</p>
                         <ul class="space-y-2 text-[#0B1324]">
-                            <li><a href="{{ auth()->check() ? route(auth()->user()->dashboardRoute()) : route('login') }}" class="hover:text-[#1E4287] transition-colors duration-150">Mahasiswa FISIP</a></li>
+                            <li><a href="{{ auth()->check() ? route(auth()->user()->dashboardRoute()) : route('login') }}" class="hover:text-[#1E4287] transition-colors duration-150">Mahasiswa</a></li>
                             <li><a href="{{ auth()->check() ? route(auth()->user()->dashboardRoute()) : route('login') }}" class="hover:text-[#1E4287] transition-colors duration-150">Admin Fakultas</a></li>
                             <li><a href="{{ auth()->check() ? route(auth()->user()->dashboardRoute()) : route('login') }}" class="hover:text-[#1E4287] transition-colors duration-150">Instansi Eksternal</a></li>
                             <li><a href="{{ auth()->check() ? route(auth()->user()->dashboardRoute()) : route('login') }}" class="hover:text-[#1E4287] transition-colors duration-150">{{ auth()->check() ? 'Dashboard saya' : 'Masuk portal' }}</a></li>

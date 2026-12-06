@@ -31,7 +31,7 @@
                     </p>
 
                     <h1 class="text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#0B1324] leading-[1.15]">
-                        Satu portal untuk urusan surat FISIP
+                        Satu portal untuk urusan surat
                     </h1>
 
                     <p class="text-sm text-[#4B5565] leading-relaxed">
@@ -40,7 +40,7 @@
                 </div>
 
                 <p class="text-xs text-[#4B5565]">
-                    Fakultas Ilmu Sosial dan Ilmu Politik
+                    TUNTAS &middot; Administrasi Surat Terpadu
                 </p>
             </div>
 
@@ -65,7 +65,7 @@
                             id="identifier"
                             type="text"
                             autocomplete="username"
-                            placeholder="22011001 atau nama@fisip.ac.id"
+                            placeholder="22011001 atau nama@kampus.ac.id"
                             class="mt-2 block h-11 w-full rounded-[10px] border border-[#0B1324]/15 bg-[#F8FAFD] px-3.5 text-sm text-[#0B1324] placeholder-[#6B7487] focus:border-[#0B1324] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0B1324]/12 transition-[border-color,background-color] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]"
                         >
                         @error('identifier')

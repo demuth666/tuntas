@@ -43,11 +43,11 @@ class AuthAndRbacTest extends TestCase
     public function test_admin_can_login_via_livewire_and_redirects_to_admin_dashboard(): void
     {
         $admin = User::factory()->admin()->create([
-            'email' => 'admin@fisip.ac.id',
+            'email' => 'admin@kampus.ac.id',
         ]);
 
         Livewire::test(Login::class)
-            ->set('identifier', 'admin@fisip.ac.id')
+            ->set('identifier', 'admin@kampus.ac.id')
             ->set('password', 'password')
             ->call('authenticate')
             ->assertRedirect(route('admin.dashboard'));
@@ -58,7 +58,7 @@ class AuthAndRbacTest extends TestCase
     public function test_mahasiswa_can_login_with_nim_and_redirects_to_mahasiswa_dashboard(): void
     {
         $mahasiswa = User::factory()->mahasiswa()->create([
-            'email' => 'mhs@fisip.ac.id',
+            'email' => 'mhs@kampus.ac.id',
             'nim' => '22011001',
         ]);
 
@@ -94,7 +94,7 @@ class AuthAndRbacTest extends TestCase
     public function test_invalid_credentials_fail_login(): void
     {
         User::factory()->mahasiswa()->create([
-            'email' => 'mhs@fisip.ac.id',
+            'email' => 'mhs@kampus.ac.id',
             'nim' => '22011001',
         ]);
 
@@ -152,11 +152,11 @@ class AuthAndRbacTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $this->assertDatabaseHas('users', [
-            'email' => 'admin@fisip.ac.id',
+            'email' => 'admin@kampus.ac.id',
             'role' => UserRole::ADMIN->value,
         ]);
         $this->assertDatabaseHas('users', [
-            'email' => 'mahasiswa@fisip.ac.id',
+            'email' => 'mahasiswa@kampus.ac.id',
             'nim' => '22011001',
             'role' => UserRole::MAHASISWA->value,
         ]);

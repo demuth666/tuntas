@@ -37,7 +37,7 @@ class LetterTypeSeeder extends Seeder
             [
                 'code' => 'KJT',
                 'name' => 'Surat Kunjungan Akademik',
-                'description' => 'Surat permohonan kunjungan studi lapangan kelas atau himpunan mahasiswa FISIP ke instansi eksternal.',
+                'description' => 'Surat permohonan kunjungan studi lapangan kelas atau himpunan mahasiswa ke instansi eksternal.',
                 'is_active' => true,
             ],
         ];

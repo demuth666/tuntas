@@ -17,8 +17,8 @@ class UserSeeder extends Seeder
 
         $users = [
             [
-                'email' => 'admin@fisip.ac.id',
-                'name' => 'Admin Akademik FISIP',
+                'email' => 'admin@kampus.ac.id',
+                'name' => 'Admin Akademik',
                 'password' => Hash::make('password'),
                 'role' => UserRole::ADMIN,
                 'nim' => null,
@@ -28,7 +28,7 @@ class UserSeeder extends Seeder
                 'email_verified_at' => now(),
             ],
             [
-                'email' => 'mahasiswa@fisip.ac.id',
+                'email' => 'mahasiswa@kampus.ac.id',
                 'name' => 'Nadia Putri Rahmawati',
                 'password' => Hash::make('password'),
                 'role' => UserRole::MAHASISWA,
@@ -39,7 +39,7 @@ class UserSeeder extends Seeder
                 'email_verified_at' => now(),
             ],
             [
-                'email' => 'mahasiswa2@fisip.ac.id',
+                'email' => 'mahasiswa2@kampus.ac.id',
                 'name' => 'Rizky Pratama Wijaya',
                 'password' => Hash::make('password'),
                 'role' => UserRole::MAHASISWA,

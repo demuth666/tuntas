@@ -32,7 +32,7 @@ class EndToEndWorkflowAndAuditLogTest extends TestCase
     {
         Storage::fake('supabase');
 
-        $admin = User::factory()->admin()->create(['name' => 'Admin FISIP']);
+        $admin = User::factory()->admin()->create(['name' => 'Admin Akademik']);
         $student = User::factory()->mahasiswa()->create([
             'name' => 'Nadia Putri',
             'nim' => '22011044',
