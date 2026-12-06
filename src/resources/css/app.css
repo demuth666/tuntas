@@ -82,3 +82,151 @@ html.hero-intro-pending [data-hero-aperture] {
         border-radius: 2px;
     }
 }
+
+@layer components {
+    .label-slide-btn {
+        --lsb-ease: cubic-bezier(0.16, 1, 0.3, 1);
+        --lsb-duration: 350ms;
+        --lsb-icon-duration: 250ms;
+        display: inline-flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 48px;
+        padding: 6px 22px 6px 6px;
+        border-radius: 9999px;
+        border: 1px solid rgba(11, 19, 36, 0.08);
+        background-color: #FFFFFF;
+        color: #0B1324;
+        box-shadow: 0 2px 10px rgba(11, 19, 36, 0.06);
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: 1.2;
+        letter-spacing: 0.01em;
+        text-decoration: none;
+        cursor: pointer;
+        overflow: hidden;
+        position: relative;
+        user-select: none;
+        box-sizing: border-box;
+        will-change: transform;
+        transition:
+            background-color var(--lsb-duration) var(--lsb-ease),
+            color var(--lsb-duration) var(--lsb-ease),
+            border-color var(--lsb-duration) var(--lsb-ease),
+            transform var(--lsb-duration) var(--lsb-ease);
+    }
+
+    .label-slide-btn:hover,
+    .label-slide-btn:focus-visible {
+        background-color: #0B1324;
+        color: #FFFFFF;
+        border-color: #0B1324;
+    }
+
+    .label-slide-btn:focus-visible {
+        outline: 2px solid #0B1324;
+        outline-offset: 2px;
+    }
+
+    .label-slide-btn:active {
+        transform: scale(0.97);
+    }
+
+    .label-slide-btn__badge {
+        position: relative;
+        flex-shrink: 0;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background-color: #0B1324;
+        color: #FFFFFF;
+        overflow: hidden;
+        transition:
+            background-color var(--lsb-duration) var(--lsb-ease),
+            color var(--lsb-duration) var(--lsb-ease);
+    }
+
+    .label-slide-btn:hover .label-slide-btn__badge,
+    .label-slide-btn:focus-visible .label-slide-btn__badge {
+        background-color: #FFFFFF;
+        color: #0B1324;
+    }
+
+    .label-slide-btn__icon {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+            transform var(--lsb-icon-duration) ease-in-out,
+            opacity var(--lsb-icon-duration) ease-in-out;
+    }
+
+    .label-slide-btn__icon--out {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+    }
+
+    .label-slide-btn__icon--in {
+        transform: translate3d(-19px, 19px, 0);
+        opacity: 0;
+    }
+
+    .label-slide-btn:hover .label-slide-btn__icon--out,
+    .label-slide-btn:focus-visible .label-slide-btn__icon--out {
+        transform: translate3d(19px, -19px, 0);
+        opacity: 0;
+    }
+
+    .label-slide-btn:hover .label-slide-btn__icon--in,
+    .label-slide-btn:focus-visible .label-slide-btn__icon--in {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+    }
+
+    .label-slide-btn__label-wrap {
+        position: relative;
+        display: inline-block;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .label-slide-btn__label-copy {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform var(--lsb-duration) var(--lsb-ease);
+    }
+
+    .label-slide-btn__label-copy--up {
+        transform: translateY(0%);
+    }
+
+    .label-slide-btn__label-copy--down {
+        transform: translateY(100%);
+    }
+
+    .label-slide-btn:hover .label-slide-btn__label-copy--up,
+    .label-slide-btn:focus-visible .label-slide-btn__label-copy--up {
+        transform: translateY(-100%);
+    }
+
+    .label-slide-btn:hover .label-slide-btn__label-copy--down,
+    .label-slide-btn:focus-visible .label-slide-btn__label-copy--down {
+        transform: translateY(0%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .label-slide-btn,
+        .label-slide-btn__badge,
+        .label-slide-btn__icon,
+        .label-slide-btn__label-copy {
+            transition-duration: 0ms;
+        }
+    }
+}

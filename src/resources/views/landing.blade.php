@@ -108,34 +108,39 @@
                 {{-- Centered Editorial Hero Copy --}}
                 <div class="relative z-10 max-w-4xl mx-auto px-6 sm:px-8 text-center">
                     <h1 data-hero-item class="text-5xl sm:text-6xl lg:text-[72px] font-medium tracking-[-0.03em] leading-[1.04] text-[#0B1324] text-balance">
-                        Kelola surat FISIP dalam satu alur
+                        Kelola surat dalam satu alur
                     </h1>
 
                     <p data-hero-item class="mt-6 text-base sm:text-xl font-normal text-[#1E2B45] leading-relaxed max-w-xl mx-auto text-pretty">
                         Pengajuan daring mahasiswa, verifikasi fakultas, pengiriman ke instansi tujuan, hingga konfirmasi penerimaan dan respons.
                     </p>
 
-                    {{-- Paired Pill + Circle Arrow CTA (Signature Detail) --}}
+                    {{-- Label Slide Primary CTA + Track Anchor --}}
+                    @php
+                        $heroCtaHref = auth()->check() ? route(auth()->user()->dashboardRoute()) : route('login');
+                        $heroCtaLabel = auth()->check() ? 'Buka dashboard' : 'Ajukan surat';
+                    @endphp
                     <div data-hero-item class="mt-8 flex items-center justify-center gap-2">
-                        @auth
-                            <a href="{{ route(auth()->user()->dashboardRoute()) }}"
-                               class="inline-flex h-12 items-center justify-center rounded-full bg-white px-7 text-sm font-medium text-[#0B1324] shadow-[0_2px_10px_rgba(11,19,36,0.06)] hover:bg-[#F4F7FC] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1324] focus-visible:ring-offset-2 focus-visible:ring-offset-[#D8E4FF] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]">
-                                Buka dashboard
-                            </a>
-                        @else
-                            <a href="{{ route('login') }}"
-                               class="inline-flex h-12 items-center justify-center rounded-full bg-white px-7 text-sm font-medium text-[#0B1324] shadow-[0_2px_10px_rgba(11,19,36,0.06)] hover:bg-[#F4F7FC] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1324] focus-visible:ring-offset-2 focus-visible:ring-offset-[#D8E4FF] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]">
-                                Ajukan surat
-                            </a>
-                        @endauth
-
-                        <a href="#lacak"
-                           aria-label="Lacak nomor surat"
-                           title="Lacak nomor surat"
-                           class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#0B1324] shadow-[0_2px_10px_rgba(11,19,36,0.06)] hover:bg-[#F4F7FC] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1324] focus-visible:ring-offset-2 focus-visible:ring-offset-[#D8E4FF] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]">
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
-                            </svg>
+                        <a href="{{ $heroCtaHref }}" class="label-slide-btn">
+                            <span class="label-slide-btn__badge" aria-hidden="true">
+                                <span class="label-slide-btn__icon label-slide-btn__icon--out">
+                                    <svg class="h-4 w-4 block pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M7 17L17 7" />
+                                        <path d="M7 7h10v10" />
+                                    </svg>
+                                </span>
+                                <span class="label-slide-btn__icon label-slide-btn__icon--in">
+                                    <svg class="h-4 w-4 block pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M7 17L17 7" />
+                                        <path d="M7 7h10v10" />
+                                    </svg>
+                                </span>
+                            </span>
+                            <span class="label-slide-btn__label-wrap">
+                                <span class="invisible" aria-hidden="true">{{ $heroCtaLabel }}</span>
+                                <span class="label-slide-btn__label-copy label-slide-btn__label-copy--up">{{ $heroCtaLabel }}</span>
+                                <span class="label-slide-btn__label-copy label-slide-btn__label-copy--down" aria-hidden="true">{{ $heroCtaLabel }}</span>
+                            </span>
                         </a>
                     </div>
                 </div>
