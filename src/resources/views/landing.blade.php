@@ -46,13 +46,17 @@
                     </div>
 
                     {{-- Detached Dark Pill CTA --}}
-                    <div class="hidden md:block shrink-0">
+                    <div class="hidden md:flex items-center gap-2 shrink-0">
                         @auth
                             <a href="{{ route(auth()->user()->dashboardRoute()) }}"
                                class="inline-flex h-12 items-center justify-center rounded-full bg-[#0B1324] px-6 text-sm font-medium text-white shadow-[0_8px_28px_rgba(11,19,36,0.16)] hover:bg-[#17284A] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1324] focus-visible:ring-offset-2 transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]">
                                 Dashboard saya
                             </a>
                         @else
+                            <a href="{{ route('register') }}"
+                               class="inline-flex h-12 items-center justify-center rounded-full bg-white border border-[#0B1324]/12 px-5 text-sm font-medium text-[#0B1324] shadow-[0_2px_10px_rgba(11,19,36,0.06)] hover:bg-[#F4F7FC] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1324] focus-visible:ring-offset-2 transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                                Daftar
+                            </a>
                             <a href="{{ route('login') }}"
                                class="inline-flex h-12 items-center justify-center rounded-full bg-[#0B1324] px-6 text-sm font-medium text-white shadow-[0_8px_28px_rgba(11,19,36,0.16)] hover:bg-[#17284A] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1324] focus-visible:ring-offset-2 transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]">
                                 Masuk portal
@@ -68,7 +72,7 @@
                 <a href="#status-terpisah" @click="mobileNav = false" class="block rounded-xl px-4 py-2.5 text-sm font-medium text-[#4B5565] hover:bg-[#F4F7FC] hover:text-[#0B1324]">Tiga status</a>
                 <a href="#lacak" @click="mobileNav = false" class="block rounded-xl px-4 py-2.5 text-sm font-medium text-[#4B5565] hover:bg-[#F4F7FC] hover:text-[#0B1324]">Lacak surat</a>
                 <a href="#layanan" @click="mobileNav = false" class="block rounded-xl px-4 py-2.5 text-sm font-medium text-[#4B5565] hover:bg-[#F4F7FC] hover:text-[#0B1324]">Jenis surat</a>
-                <div class="pt-3 mt-2 border-t border-[#0B1324]/8">
+                <div class="pt-3 mt-2 border-t border-[#0B1324]/8 space-y-2">
                     @auth
                         <a href="{{ route(auth()->user()->dashboardRoute()) }}" class="flex h-11 w-full items-center justify-center rounded-full bg-[#0B1324] px-5 text-sm font-medium text-white">
                             Dashboard saya
@@ -76,6 +80,9 @@
                     @else
                         <a href="{{ route('login') }}" class="flex h-11 w-full items-center justify-center rounded-full bg-[#0B1324] px-5 text-sm font-medium text-white">
                             Masuk portal
+                        </a>
+                        <a href="{{ route('register') }}" class="flex h-11 w-full items-center justify-center rounded-full border border-[#0B1324]/15 bg-white px-5 text-sm font-medium text-[#0B1324]">
+                            Daftar akun mahasiswa
                         </a>
                     @endauth
                 </div>
@@ -781,6 +788,10 @@
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
                                 </svg>
+                            </a>
+                            <a href="{{ route('register') }}"
+                               class="inline-flex h-12 items-center justify-center rounded-full bg-[#0B1324] px-6 text-sm font-medium text-white shadow-[0_8px_24px_rgba(11,19,36,0.16)] hover:bg-[#17284A] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1324] focus-visible:ring-offset-2 focus-visible:ring-offset-[#D8E4FF] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                                Daftar mahasiswa
                             </a>
                         @endauth
                     </div>

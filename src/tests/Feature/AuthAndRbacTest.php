@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Enums\UserRole;
 use App\Livewire\Auth\Login;
+use App\Livewire\Auth\Register;
 use App\Models\Agency;
 use App\Models\LetterType;
 use App\Models\User;
@@ -179,5 +180,66 @@ class AuthAndRbacTest extends TestCase
             ->assertSee('https://tuntas-demo.ngrok-free.app/login')
             ->assertDontSee('http://localhost:5174')
             ->assertDontSee('http://localhost:8080');
+    }
+
+    public function test_guest_can_view_register_page_and_authenticated_user_is_redirected(): void
+    {
+        $this->get(route('register'))
+            ->assertOk()
+            ->assertSee('Daftar akun mahasiswa');
+
+        $mahasiswa = User::factory()->mahasiswa()->create();
+
+        $this->actingAs($mahasiswa)
+            ->get(route('register'))
+            ->assertRedirect(route('mahasiswa.dashboard'));
+    }
+
+    public function test_mahasiswa_can_register_via_livewire_and_redirects_to_mahasiswa_dashboard(): void
+    {
+        Livewire::test(Register::class)
+            ->set('name', 'Siti Aminah')
+            ->set('nim', '23011099')
+            ->set('prodi', 'Ilmu Komunikasi')
+            ->set('phone', '081234567899')
+            ->set('email', 'Siti.Aminah@Kampus.ac.id')
+            ->set('password', 'secret123')
+            ->set('password_confirmation', 'secret123')
+            ->call('register')
+            ->assertHasNoErrors()
+            ->assertRedirect(route('mahasiswa.dashboard'));
+
+        $this->assertAuthenticated();
+
+        $user = User::where('email', 'siti.aminah@kampus.ac.id')->first();
+        $this->assertNotNull($user);
+        $this->assertSame('Siti Aminah', $user->name);
+        $this->assertSame('23011099', $user->nim);
+        $this->assertSame('Ilmu Komunikasi', $user->prodi);
+        $this->assertSame('081234567899', $user->phone);
+        $this->assertSame(UserRole::MAHASISWA, $user->role);
+        $this->assertNull($user->agency_id);
+        $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_registration_validates_unique_email_unique_nim_and_password_confirmation(): void
+    {
+        User::factory()->mahasiswa()->create([
+            'email' => 'terdaftar@kampus.ac.id',
+            'nim' => '22011055',
+        ]);
+
+        Livewire::test(Register::class)
+            ->set('name', 'Budi Santoso')
+            ->set('nim', '22011055')
+            ->set('prodi', 'Sosiologi')
+            ->set('phone', '081298765432')
+            ->set('email', 'TERDAFTAR@kampus.ac.id')
+            ->set('password', 'secret123')
+            ->set('password_confirmation', 'beda1234')
+            ->call('register')
+            ->assertHasErrors(['nim', 'email', 'password']);
+
+        $this->assertGuest();
     }
 }

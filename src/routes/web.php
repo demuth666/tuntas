@@ -6,6 +6,7 @@ use App\Livewire\Admin\ArchiveIndex;
 use App\Livewire\Admin\Dashboard as AdminDashboard;
 use App\Livewire\Admin\LetterTypeManager;
 use App\Livewire\Auth\Login;
+use App\Livewire\Auth\Register;
 use App\Livewire\Instansi\Dashboard as InstansiDashboard;
 use App\Livewire\Mahasiswa\CreateLetterRequest;
 use App\Livewire\Mahasiswa\Dashboard as MahasiswaDashboard;
@@ -24,6 +25,7 @@ Route::get('/', function () {
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', Login::class)->name('login');
+    Route::get('/register', Register::class)->name('register');
 });
 
 Route::middleware('auth')->group(function () {

@@ -128,6 +128,14 @@
                         </button>
                     </div>
                 </form>
+
+                <p class="mt-6 text-center text-sm text-[#4B5565]">
+                    Belum punya akun mahasiswa?
+                    <a href="{{ route('register') }}"
+                       class="font-medium text-[#0B1324] underline decoration-[#0B1324]/30 underline-offset-4 hover:decoration-[#0B1324] transition-colors duration-150">
+                        Daftar akun
+                    </a>
+                </p>
             </div>
         </div>
     </main>
