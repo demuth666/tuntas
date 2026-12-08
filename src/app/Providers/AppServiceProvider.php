@@ -3,7 +3,9 @@
 namespace App\Providers;
 
 use App\Models\LetterRequest;
+use App\Models\User;
 use App\Policies\LetterRequestPolicy;
+use App\Policies\UserPolicy;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
@@ -23,5 +25,6 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::policy(LetterRequest::class, LetterRequestPolicy::class);
+        Gate::policy(User::class, UserPolicy::class);
     }
 }

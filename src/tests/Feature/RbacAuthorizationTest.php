@@ -70,6 +70,7 @@ class RbacAuthorizationTest extends TestCase
         $protectedUrls = [
             route('dashboard'),
             route('admin.dashboard'),
+            route('admin.users'),
             route('admin.agencies'),
             route('admin.letter-types'),
             route('admin.archives'),

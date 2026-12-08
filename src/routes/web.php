@@ -5,6 +5,7 @@ use App\Livewire\Admin\AgencyManager;
 use App\Livewire\Admin\ArchiveIndex;
 use App\Livewire\Admin\Dashboard as AdminDashboard;
 use App\Livewire\Admin\LetterTypeManager;
+use App\Livewire\Admin\UserManager;
 use App\Livewire\Auth\Login;
 use App\Livewire\Auth\Register;
 use App\Livewire\Instansi\Dashboard as InstansiDashboard;
@@ -56,6 +57,7 @@ Route::middleware('auth')->group(function () {
         ->middleware('role:admin')
         ->group(function () {
             Route::get('/dashboard', AdminDashboard::class)->name('dashboard');
+            Route::get('/pengguna', UserManager::class)->name('users');
             Route::get('/instansi', AgencyManager::class)->name('agencies');
             Route::get('/jenis-surat', LetterTypeManager::class)->name('letter-types');
             Route::get('/arsip', ArchiveIndex::class)->name('archives');

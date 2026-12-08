@@ -63,6 +63,18 @@
                         @endif
 
                         @if (auth()->user()->isAdmin())
+                            @php($isUsers = request()->routeIs('admin.users'))
+                            <a href="{{ route('admin.users') }}"
+                               class="h-9 px-2 flex items-center gap-2 rounded-lg text-sm font-medium transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] {{ $isUsers ? 'bg-white text-[#0B1324] border border-[#0B1324]/10 shadow-[0_1px_2px_rgba(11,19,36,0.04)]' : 'text-[#4B5565] border border-transparent hover:bg-white/70 hover:text-[#0B1324]' }}">
+                                <svg class="h-4 w-4 shrink-0 {{ $isUsers ? 'text-[#0B1324]' : 'text-[#6B7487]' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                <span class="truncate">Pengguna</span>
+                                @if ($isUsers)
+                                    <span class="ml-auto h-1.5 w-1.5 rounded-full bg-[#3B6AF5] shrink-0" aria-hidden="true"></span>
+                                @endif
+                            </a>
+
                             @php($isAgencies = request()->routeIs('admin.agencies'))
                             <a href="{{ route('admin.agencies') }}"
                                class="h-9 px-2 flex items-center gap-2 rounded-lg text-sm font-medium transition-colors duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] {{ $isAgencies ? 'bg-white text-[#0B1324] border border-[#0B1324]/10 shadow-[0_1px_2px_rgba(11,19,36,0.04)]' : 'text-[#4B5565] border border-transparent hover:bg-white/70 hover:text-[#0B1324]' }}">
@@ -185,6 +197,11 @@
                             </a>
                         @endif
                         @if (auth()->user()->isAdmin())
+                            <a href="{{ route('admin.users') }}"
+                               @click="mobileMenuOpen = false"
+                               class="h-9 px-2 flex items-center gap-2 rounded-lg text-sm font-medium {{ request()->routeIs('admin.users') ? 'bg-white text-[#0B1324] border border-[#0B1324]/10' : 'text-[#4B5565] hover:bg-white/70' }}">
+                                Pengguna
+                            </a>
                             <a href="{{ route('admin.agencies') }}"
                                @click="mobileMenuOpen = false"
                                class="h-9 px-2 flex items-center gap-2 rounded-lg text-sm font-medium {{ request()->routeIs('admin.agencies') ? 'bg-white text-[#0B1324] border border-[#0B1324]/10' : 'text-[#4B5565] hover:bg-white/70' }}">
